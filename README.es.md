@@ -13,11 +13,16 @@ guardando un respaldo de todo lo que escribe.
 
 - **Modo de un botón**: «Traducir este juego automáticamente» hace todos los pasos y solo pregunta lo necesario.
 - **Lista guía**: muestra qué está hecho (✓), qué sigue (▶) y recuerda dónde ibas entre sesiones.
+- **Revisión básica de seguridad (paso 1)**: antes de traducir mira el juego *sin ejecutarlo*: archivos del motor frente a tu
+  Ren'Py SDK, ejecutables o scripts de Windows que sobran, llamadas peligrosas en los scripts y datos escondidos tras
+  las imágenes. Se detiene y pregunta si algo es sospechoso. **No es un antivirus**.
 - **Motores**: Gemini (con nivel gratuito), Grok (xAI) y Microsoft Translator. Cada persona usa **su propia clave de API**.
 - **Contexto de escena**: el modelo ve las líneas vecinas y quién habla, más un glosario por juego (los nombres de
   personajes se conservan; el título del juego nunca se traduce).
 - **Seguro por diseño**: cada línea traducida se valida (etiquetas `{i}`, variables `[name]`, `%s`, `\n`, comillas)
   antes de escribirse; los ids y comentarios nunca cambian; se hace respaldo antes de escribir.
+- **También juegos de RPG Maker MV/MZ**: una fila de botones aparte cuenta, traduce y escribe los textos en los
+  archivos `data` del juego (con copia de los originales y un botón para restaurarlos).
 - **Aprovecha trabajo previo**: importa la traducción de una versión anterior (o un parche de otra persona) y
   traduce solo lo nuevo o cambiado.
 - **Encuentra textos sin marcar**: avisos de `renpy.input`, `text`/`textbutton` en pantallas, notificaciones…

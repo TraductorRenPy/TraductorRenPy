@@ -1,5 +1,98 @@
 # Changelog
 
+## 1.1.7
+
+- **Font check now reads fonts packed inside `.rpa` files**: many games ship their fonts inside `scripts.rpa`, and the check only looked
+  at loose files, so a font that cannot draw n-tilde, accents or the opening question mark was never reported (the bottom menu
+  showed empty boxes in «ATRÁS», «GUARDADO RÁPIDO»). The fonts are copied to the work folder to be read; the game is not touched.
+  The suggested replacement now prefers a regular font over an italic or light one.
+- **Font check: demo fonts with a stamp**: some free/demo fonts draw a logo («Free Version») on every accented letter and
+  on ¿ ¡ ñ ü instead of leaving them empty, so the check saw nothing wrong. Those glyphs are now recognized by being far heavier
+  than a normal letter of the same font (checked against 35 fonts with no false alarms).
+
+- The "unrpyc.py (optional: already included)" field is gone from the window: the bundled unrpyc is always used, so there was
+  nothing to fill in. (A path saved by an older version is ignored.)
+
+- **`show text "..."` lines are now found**: loose texts shown on screen with `show text` (narration over a black
+  screen, "Good!", "F A I L", labels) are not dialogue, so they never reached the tl and stayed in English. The
+  "Texts the game shows without marking them" step now collects them (tags and trailing spaces kept, as Ren'Py matches
+  the exact string). One game had 150 different ones.
+
+- **Pending table updates while translating**: after each batch the table shows how much is left per file, with a new
+  column "Translated (to install)" for lines already translated and saved but not yet written into the game. Before,
+  the table kept the numbers from before the run, even after it finished.
+
+- **"Download my translation"** now also includes `zz_fragments.rpy` (the table for texts the game builds by code), so
+  the shared patch translates places, times and similar labels like the original install does.
+
+- **Python modules and small data files in the work copy**: a game can ship its own Python libraries inside the `.rpa`
+  (e.g. `mutagen/`, `python-packages/`) or read a `.json` at startup; the work copy only had scripts, so the SDK
+  stopped with `ModuleNotFoundError`. They are now copied too (up to 2 MB per file, 40 MB in total).
+
+- **Games that fail at startup because the work copy has no audio/images**: the work copy only holds scripts, and some
+  games build a list from `renpy.list_files()` when they start (e.g. a music dictionary used by an `init` block), so the
+  SDK stopped with a `KeyError`. The copy now gets empty files with the names of the images, audio and video of the game
+  (from the `.rpa` indexes and the loose files); nothing is played or drawn while the translation is generated.
+
+- **Sentences with `[variables]` in cards and hints**: the game fills in the variable before the text reaches the
+  translation hook, so «Maybe I should pay [name] a visit» never matched its translation and stayed in English with
+  the name already inside. The hook now also matches those sentences as patterns (the variable stands for any text)
+  and puts the value it received into the translation.
+
+- **Texts passed to a screen** (`show screen Alert("text")`, `call screen ...`) are now found by the scan for texts
+  without a translation mark; before, any line starting with `show` was skipped, so pop-ups such as «New mystery» kept
+  the English text underneath the translated title.
+
+- **Basic security check (new step 1)**: before anything else the app reads the game WITHOUT running it and reports
+  engine files that differ from your Ren'Py SDK's, executables or Windows scripts that should not be there, scripts
+  (loose, compiled or inside `.rpa`) with dangerous calls, compiled files with code their source does not have,
+  images with data after their end and saved games that ask for dangerous functions. Levels: normal / warnings /
+  suspicious; if suspicious, automatic mode stops and asks first (the Ren'Py SDK loads the game and runs its startup
+  code to build the text list). Report in the work folder (`seguridad.txt`). Quick mode takes seconds to about half a
+  minute; an optional deep mode reads every file. Not an antivirus. Tested on real games with no false alarms.
+- **Time estimate**: the remaining time now counts down every second, goes up slowly and down faster, and follows a
+  service that keeps getting slower, instead of jumping around after each batch.
+- The row of step buttons now wraps to the window width instead of running off the edge.
+- **New: RPG Maker MV/MZ games** (NW.js `.exe` with a `www/data` folder; not Ren'Py). A new "RPG Maker (MV/MZ)" row of
+  buttons counts the texts, translates what is missing, writes the translation into the game's `data` files and can
+  restore the originals. It reads event dialogue, choices, items, system terms and, for games that keep their dialogue
+  in script commands (`$gameVariables.setValue(21, "Code.Text")`), those strings too (the code prefix is kept). Control
+  codes (`\C[2]`, `\N[1]`, `%1`...) are protected and checked; longer Spanish lines are re-wrapped; the first time, a
+  copy of every original file is saved and each write starts from the originals. Short script strings (they may be
+  identifiers that other scripts compare) are left alone. Tried on a game with about 32,000 unique texts.
+- **Texts the game builds by code now get translated** (`"NOW: " + place + " (" + ...`, name dictionaries like
+  `labels = {"level_anne": "Anne's House"}`): the extras step finds those pieces, they are translated like any text, and
+  the dynamic-text hook swaps each piece inside the finished text (table in `zz_fragments.rpy`), only when no English
+  word is left uncovered, so sentences are never half-translated. **Fix:** the dynamic-text hook never worked on
+  Ren'Py 7.3 and older (no `renpy.translate_string`); it now falls back to `renpy.translation.translate_string`.
+- Texts built from name **lists** (`times = ["Morning", ...]`, `weekdays = [...]`) are found as pieces too, and the hook
+  now finds texts that reach it **without their tags** (`{color}`, `{image}`) or with spaces at the edges (the hints
+  with an icon and a place stayed in English).
+- **Glossary: character gender.** Add `@f` (female) or `@m` (male) at the end of a glossary line
+  (`Principal Hadle = Directora Hadle @f`) and the AI uses the right gender for titles, articles, adjectives and
+  pronouns whenever that character is named or referred to ("the principal", "she"), in translating and in reviewing.
+  English does not mark gender, so before it could pick "director" for a woman.
+- **Spanish is now Latin American neutral**: the instruction to the AI says to use "tú" and "ustedes" and never
+  "vosotros", "os", "vuestro", "-áis/-éis" or "vale" (before, it only said "neutral" and the model sometimes
+  wrote Spain Spanish, e.g. "entreteneros"). The selector now reads "Español neutro (Latinoamérica)". Lines already
+  translated are not changed; the review step can fix them.
+- **Fix (a game that already ships its own translation)**: when the game brought its own Spanish files for part of the
+  episodes (inside its `.rpa` or as compiled `.rpyc`), installing ours put a same-named `.rpy` on top of them and
+  deleted their `.rpyc`, so that part of the game went back to English. Now ours is installed next to theirs with
+  a `zz_app_` prefix and the game's own files are never touched.
+- **Fix (a game that ships an EMPTY Spanish template)**: some games include their `tl/Spanish` as the blank template
+  Ren'Py generates (every translation empty). The SDK counted it as already translated, so those episodes were never
+  generated or translated, and loaded in the game they showed no text at all. The app now recognizes such a template,
+  ignores it, generates and translates those files itself, and installs ours over it. Only real translations from the
+  game's author are kept (ours goes next to them).
+- **Fix (games the current SDK cannot start)**: when a game's scripts have syntax the SDK now rejects (a screen
+  parameter without a default after one with a default) the app fixes it in its work copy, and when the SDK still
+  cannot start the game (it is a different Ren'Py version) it generates the translation list with the game's own
+  engine (the game's .exe). The game itself is never modified.
+- The credit file (`zz_credit.rpy`) no longer fails at start-up in a game that does not define `gui.about`.
+- **Fix (games from old Ren'Py / Python 2)**: scripts with the old `<>` operator ("not equal") made the SDK stop
+  with "invalid syntax" at step 4. The app now rewrites it as `!=` in its work copy only; the game is not touched.
+
 ## 1.1.6
 
 - **Fix (false antivirus alerts)**: seven antivirus engines (all but one share the same Bitdefender signature)

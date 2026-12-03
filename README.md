@@ -13,11 +13,16 @@ back into the game — keeping a backup of everything it writes.
 
 - **One-button mode** — "Translate this game automatically" runs every step and only asks what it must.
 - **Guide list** — shows what is done (✓), what is next (▶), and remembers where you were between sessions.
+- **Basic security check (step 1)** — before translating, it looks at the game *without running it*: engine files vs your
+  Ren'Py SDK, executables or Windows scripts that should not be there, dangerous calls in scripts, data hidden after
+  images. It stops and asks if something is suspicious. It is **not an antivirus**.
 - **Engines** — Gemini (has a free tier), Grok (xAI) and Microsoft Translator. Everyone uses **their own API key**.
 - **Scene context** — the model sees the neighbouring lines and who is speaking, plus a per-game glossary
   (character names are kept; the game's title is never translated).
 - **Safe by design** — every translated line is validated (tags `{i}`, variables `[name]`, `%s`, `\n`,
   quotes) before it is written; ids and comments never change; backups are made before writing.
+- **RPG Maker MV/MZ games too** — a separate row of buttons counts, translates and writes the texts into the game's
+  `data` files (with a backup of the originals and a "restore" button).
 - **Reuses earlier work** — import the translation of an older version (or a patch made by someone else) and
   translate only what is new or changed.
 - **Finds unmarked texts** — `renpy.input` prompts, `text`/`textbutton` in screens, notifications… which Ren'Py
