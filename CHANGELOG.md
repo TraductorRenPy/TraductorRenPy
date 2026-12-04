@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.8
+
+- **Guide explains RPG Maker folders**: choosing an RPG Maker MV/MZ game used to show «no `game` folder found». The guide now says it is an RPG Maker game and to press «Translate this game automatically».
+- **Brightness panel (F7), always installed**: many games look dark. Installing a translation now also writes
+  `game/zz_brillo.rpy`; in the game, F7 opens a panel with brightness, contrast and saturation bars (remembered between
+  sessions, labels in the target language). It starts slightly brighter (+0.15) and only affects the picture layer, not the
+  dialogue box or menus. Needs Ren'Py 7.4+ (older games skip it); an existing `zz_brillo.rpy` not made by the app is left
+  alone. Explained in the help and the tutorials.
+- **Stat names stored as dictionary keys are translated**: games that keep stats in a dict (`{"Sadness": 0, "Trust": 1}`) and
+  build the text in code (`"Sadness: 1"`, `"Myriam's Lust +1"`) showed them in English. The scan for pieces of code-built text
+  now also reads names used as keys with number values, so they are translated and swapped in when shown.
+- **Top button row wraps**: «Start over…», «Support the project» and «Cancel» were pushed out of the window in Spanish (the
+  next-step button is long) and could not be reached at the default size. The row now wraps like the step buttons.
+- **New dialogue-box option «Tall»**: translations are up to 25 % longer than English, and in games with a fixed-height
+  box the last lines ran off the bottom of the screen. «Tall» makes the dark bar 50 % higher (it grows upward, the name tag
+  goes with it), based on the game's own box height. Pick it in «Dialogue box…»; choosing «Game original» undoes it.
+
 ## 1.1.7
 
 - **Font check now reads fonts packed inside `.rpa` files**: many games ship their fonts inside `scripts.rpa`, and the check only looked

@@ -59,6 +59,8 @@ analyze → (extract .rpa → decompile .rpyc) → generate tl with the Ren'Py S
 - Backups go to the work folder (`respaldos`). To undo, copy the backup back over `game/tl/<language>`.
 - The game's own scripts are **never modified**. Optional cosmetic tweaks (dialogue box) live in a separate
   file, `game/zz_ui_tweaks.rpy`, that you can delete at any time.
+- Installing also adds `game/zz_brillo.rpy`: in the game, press **F7** to open a brightness / contrast / saturation panel
+  (many games look dark). Delete the file to remove it.
 
 ## Known limitations
 

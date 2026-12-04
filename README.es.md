@@ -60,6 +60,8 @@ analizar → (extraer .rpa → decompilar .rpyc) → generar tl con el Ren'Py SD
   `game/tl/<idioma>`.
 - Los scripts del juego **nunca se modifican**. Los ajustes estéticos opcionales (caja de diálogo) están en un
   archivo aparte, `game/zz_ui_tweaks.rpy`, que puedes borrar cuando quieras.
+- Al instalar también se añade `game/zz_brillo.rpy`: en el juego, pulsa **F7** para abrir un panel de brillo / contraste /
+  saturación (muchos juegos se ven oscuros). Borra el archivo para quitarlo.
 
 ## Límites conocidos
 
