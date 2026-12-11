@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.9
+
+- **Brightness panel now works on Ren'Py 7.4 to 8.1**: on those games the panel installed by 1.1.8 did nothing and F7 did
+  not open it, because it relied on a setting that only exists from Ren'Py 8.2. Install the translation again to update
+  `zz_brillo.rpy`.
+
 ## 1.1.8
 
 - **Guide explains RPG Maker folders**: choosing an RPG Maker MV/MZ game used to show «no `game` folder found». The guide now says it is an RPG Maker game and to press «Translate this game automatically».
